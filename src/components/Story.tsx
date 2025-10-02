@@ -77,7 +77,7 @@ const TimelineItem: React.FC<TimelineItemProps> = ({
                 <div 
                     ref={cardRef} // Pasang ref di sini untuk mengukur tinggi
                     className="flex flex-col w-full max-w-[325px] 
-                    md:max-w-[520px] 
+                    md:max-w-[500px] 
                     rounded-xl shadow-2xl bg-white border border-gray mx-auto md:mx-0 md:ml-6" // mx-auto untuk pusatkan di mobile
                 > 
                     
@@ -96,28 +96,28 @@ const TimelineItem: React.FC<TimelineItemProps> = ({
 
                     {/* Deskripsi Teks */}
                     <div className="w-full flex flex-col justify-center text-left px-[20px] pb-[20px] pt-0"> 
-                        {/* ✅ PERUBAHAN 1: Date text color menjadi #414C3D */}
-                        <p className="text-xs font-medium text-[#414C3D] mb-1 text-left" style={{fontFamily: "Markazi Text, serif"}}>{date}</p> 
+                        {/* ✅ PERUBAHAN Teks 1: Date text color diubah menjadi #561C24 */}
+                        <p className="text-xs font-medium text-[#561C24] mb-1 text-left" style={{fontFamily: "Markazi Text, serif"}}>{date}</p> 
                         
-                        {/* ✅ PERUBAHAN 2: Title text color menjadi #414C3D */}
-                        <h3 className="text-xl font-serif text-[#414C3D] mb-3 text-left" style={{fontFamily: "Markazi Text, serif"}}>{title}</h3> 
+                        {/* ✅ PERUBAHAN Teks 2: Title text color diubah menjadi #561C24 */}
+                        <h3 className="text-xl font-serif text-[#561C24] mb-3 text-left" style={{fontFamily: "Markazi Text, serif"}}>{title}</h3> 
                         
-                        {/* ✅ PERUBAHAN 3: Description text color menjadi #414C3D */}
-                        <p className="text-[#414C3D] leading-relaxed text-left text-sm" style={{fontFamily: "Markazi Text, serif"}}> 
+                        {/* ✅ PERUBAHAN Teks 3: Description text color diubah menjadi #561C24 */}
+                        <p className="text-[#561C24] leading-relaxed text-left text-sm" style={{fontFamily: "Markazi Text, serif"}}> 
                             {description}
                         </p>
                     </div>
                 </div>
 
-                {/* Timeline Pin/Ikon (Desktop) */}
+                {/* Timeline Pin/Ikon (Desktop) - Mengembalikan warna non-teks ke Putih */}
                 <div 
                     className={`absolute top-0 hidden md:block`} 
                     style={{ left: PIN_PULL_LEFT_DESKTOP }} 
                 > 
-                    {/* ✅ PERUBAHAN 4: Ikon pin (lingkaran) diubah menjadi border-2 border-white */}
+                    {/* ✅ KOREKSI 1: Ikon pin (lingkaran) diubah menjadi border-2 border-white */}
                     <div className="bg-white border-2 border-white rounded-full w-8 h-8 flex items-center justify-center relative z-10 shadow-md">
-                        {/* ✅ PERUBAHAN 5: Warna ikon kalender menjadi #727E6A */}
-                        <svg className="w-4 h-4 text-[#727E6A]" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        {/* ✅ KOREKSI 2: Warna ikon kalender diubah menjadi #561C24 */}
+                        <svg className="w-4 h-4 text-[#561C24]" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
                         </svg>
                     </div>
@@ -125,7 +125,7 @@ const TimelineItem: React.FC<TimelineItemProps> = ({
                     {/* GARIS VERTIKAL DESKTOP - Tinggi dinamis */}
                     {shouldDrawLine && (
                         <div 
-                            // ✅ PERUBAHAN 6: Garis vertikal diubah menjadi putih (bg-white)
+                            // ✅ KOREKSI 3: Garis vertikal diubah menjadi putih (bg-white)
                             className="absolute w-0.5 bg-white z-0" 
                             style={{ 
                                 top: desktopLineTop, 
@@ -136,15 +136,15 @@ const TimelineItem: React.FC<TimelineItemProps> = ({
                     )}
                 </div>
 
-                {/* Ikon untuk Mobile */}
+                {/* Ikon untuk Mobile - Mengembalikan warna non-teks ke Putih */}
                 <div 
                     className={`absolute top-0 md:hidden z-10`} 
                     style={{left: PIN_PULL_LEFT_MOBILE}}
                 >
-                    {/* ✅ PERUBAHAN 7: Ikon pin (lingkaran) diubah menjadi border-2 border-white */}
+                    {/* ✅ KOREKSI 4: Ikon pin (lingkaran) diubah menjadi border-2 border-white */}
                     <div className="bg-white border-2 border-white rounded-full w-6 h-6 flex items-center justify-center relative shadow-sm">
-                        {/* ✅ PERUBAHAN 8: Warna ikon kalender menjadi #727E6A */}
-                        <svg className="w-4 h-4 text-[#727E6A]" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        {/* ✅ KOREKSI 5: Warna ikon kalender diubah menjadi #561C24 */}
+                        <svg className="w-4 h-4 text-[#561C24]" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
                         </svg>
                     </div>
@@ -152,7 +152,7 @@ const TimelineItem: React.FC<TimelineItemProps> = ({
                     {/* GARIS VERTIKAL MOBILE - Tinggi dinamis */}
                     {shouldDrawLine && (
                         <div 
-                            // ✅ PERUBAHAN 9: Garis vertikal diubah menjadi putih (bg-white)
+                            // ✅ KOREKSI 6: Garis vertikal diubah menjadi putih (bg-white)
                             className="absolute w-0.5 bg-white z-0" 
                             style={{ 
                                 top: mobileLineTop, 
@@ -195,7 +195,7 @@ const Story: React.FC = () => {
     ];
 
     return (
-        <section className="py-20 bg-[#727E6A]">
+        <section className="py-20 bg-[#561C24]">
             <div className="container mx-auto px-4">
                 <div className="text-center mb-16">
                     <div className="mb-4">
@@ -206,7 +206,7 @@ const Story: React.FC = () => {
                         />
                     </div>
                     
-                    {/* ✅ PERUBAHAN 10: Teks 'The beautiful journey...' diubah menjadi putih (text-white) agar terlihat jelas di latar belakang #727E6A */}
+                    {/* ✅ PERUBAHAN Teks 4: Teks 'The beautiful journey...' dipertahankan putih (text-white) karena latar belakang utama section adalah #561C24 */}
                     <p className="text-xl text-white max-w-2xl mx-auto" style={{fontFamily: "Markazi Text, serif"}}>
                         The beautiful journey of our love
                     </p>

@@ -19,7 +19,7 @@ interface RsvpData {
 
 // Konstanta untuk batas tampilan awal dan langkah pemuatan
 const INITIAL_LIMIT = 5; // <--- DIUBAH MENJADI 5
-const LOAD_MORE_STEP = 5;  // <--- DIUBAH MENJADI 5
+const LOAD_MORE_STEP = 5;  // <--- DIUBAH MENJADI 5
 
 // Komponen Utama Aplikasi
 const RSVPSection: FC = () => {
@@ -254,7 +254,7 @@ const RSVPSection: FC = () => {
             <meta name="viewport" content="width=device-width, initial-scale=1.0" />
             
             {/* ✅ PERUBAHAN 1: Background section diubah menjadi #727E6A */}
-            <section className="py-12 md:py-20 bg-[#727E6A] min-h-screen flex items-center justify-center"> 
+            <section className="py-12 md:py-20 bg-[#6D2932] min-h-screen flex items-center justify-center"> 
                 <div className="container mx-auto px-4 w-full max-w-4xl">
                     
                     {/* Header */}
@@ -284,13 +284,13 @@ const RSVPSection: FC = () => {
                     <div 
                         className="max-w-2xl mx-auto bg-white p-6 md:p-10 rounded-xl shadow-2xl"
                     >
-                        {/* ✅ PERUBAHAN 3: Header form diubah menjadi text-[#414C3D] */}
-                        <h1 className="font-bold text-[#414C3D] mb-6 text-center font-markazi text-3xl md:text-4xl">Konfirmasi & Ucapan</h1>
+                        {/* ❌ PERUBAHAN: Header form diubah menjadi text-[#561C24] */}
+                        <h1 className="font-bold text-[#561C24] mb-6 text-center font-markazi text-3xl md:text-4xl">Konfirmasi & Ucapan</h1>
                         <form onSubmit={handleSubmit}>
                             {/* Nama */}
                             <div className="mb-6">
-                                {/* ✅ PERUBAHAN 4: Label form diubah menjadi text-[#414C3D] */}
-                                <label htmlFor="name" className="block text-[#414C3D] mb-2 font-semibold text-sm md:text-base font-markazi">
+                                {/* ❌ PERUBAHAN: Label form diubah menjadi text-[#561C24] */}
+                                <label htmlFor="name" className="block text-[#561C24] mb-2 font-semibold text-sm md:text-base font-markazi">
                                     Nama Anda
                                 </label>
                                 <input
@@ -300,8 +300,8 @@ const RSVPSection: FC = () => {
                                     onChange={(e) => setGuestName(e.target.value)}
                                     // Membuat input read-only jika nama berasal dari URL
                                     readOnly={getGuestNameFromUrl() !== ''} 
-                                    // ✅ PERUBAHAN 5: Focus Ring Input dan Textarea
-                                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#414C3D] text-sm md:text-base text-black transition disabled:bg-gray-100"
+                                    // ❌ PERUBAHAN: Focus Ring Input dan Textarea diubah menjadi focus:ring-[#561C24]
+                                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#561C24] text-sm md:text-base text-black transition disabled:bg-gray-100"
                                     placeholder="Tamu Undangan"
                                     required
                                 />
@@ -312,8 +312,8 @@ const RSVPSection: FC = () => {
                             
                             {/* Attendance */}
                             <div className="mb-6">
-                                {/* ✅ PERUBAHAN 4: Label form diubah menjadi text-[#414C3D] */}
-                                <p className="text-[#414C3D] mb-3 font-semibold text-sm md:text-base font-markazi">Apakah anda akan hadir?</p>
+                                {/* ❌ PERUBAHAN: Pertanyaan diubah menjadi text-[#561C24] */}
+                                <p className="text-[#561C24] mb-3 font-semibold text-sm md:text-base font-markazi">Apakah anda akan hadir?</p>
                                 <div className="flex space-x-6">
                                     {/* Ya */}
                                     <div className="flex items-center">
@@ -323,8 +323,8 @@ const RSVPSection: FC = () => {
                                             name="attendance"
                                             checked={attendance === 'yes'}
                                             onChange={() => setAttendance('yes')}
-                                            // ✅ PERUBAHAN 5: Warna Radio Button
-                                            className="mr-2 h-5 w-5 text-[#414C3D] border-gray-300 focus:ring-[#414C3D]"
+                                            // ❌ PERUBAHAN: Warna Radio Button diubah menjadi text-[#561C24]
+                                            className="mr-2 h-5 w-5 text-[#561C24] border-gray-300 focus:ring-[#561C24]"
                                             required
                                         />
                                         <label htmlFor="attending-yes" className="text-gray-700 text-sm md:text-base font-markazi">
@@ -339,8 +339,8 @@ const RSVPSection: FC = () => {
                                             name="attendance"
                                             checked={attendance === 'no'}
                                             onChange={() => setAttendance('no')}
-                                            // ✅ PERUBAHAN 5: Warna Radio Button
-                                            className="mr-2 h-5 w-5 text-[#414C3D] border-gray-300 focus:ring-[#414C3D]"
+                                            // ❌ PERUBAHAN: Warna Radio Button diubah menjadi text-[#561C24]
+                                            className="mr-2 h-5 w-5 text-[#561C24] border-gray-300 focus:ring-[#561C24]"
                                             required
                                         />
                                         <label htmlFor="attending-no" className="text-gray-700 text-sm md:text-base font-markazi">
@@ -352,8 +352,8 @@ const RSVPSection: FC = () => {
 
                             {/* Pesan */}
                             <div className="mb-8">
-                                {/* ✅ PERUBAHAN 4: Label form diubah menjadi text-[#414C3D] */}
-                                <label htmlFor="message" className="block text-[#414C3D] mb-2 font-semibold text-sm md:text-base font-markazi"> 
+                                {/* ❌ PERUBAHAN: Label form diubah menjadi text-[#561C24] */}
+                                <label htmlFor="message" className="block text-[#561C24] mb-2 font-semibold text-sm md:text-base font-markazi"> 
                                     Pesan (Ucapan & Doa)
                                 </label>
                                 <textarea
@@ -361,8 +361,8 @@ const RSVPSection: FC = () => {
                                     value={message}
                                     onChange={(e) => setMessage(e.target.value)}
                                     rows={4}
-                                    // ✅ PERUBAHAN 5: Focus Ring Input dan Textarea
-                                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#414C3D] text-sm md:text-base text-black transition"
+                                    // ❌ PERUBAHAN: Focus Ring Input dan Textarea diubah menjadi focus:ring-[#561C24]
+                                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#561C24] text-sm md:text-base text-black transition"
                                     placeholder="Bagikan Ucapan Kepada Mempelai" 
                                     required
                                 ></textarea>
@@ -372,8 +372,8 @@ const RSVPSection: FC = () => {
                             <button
                                 type="submit"
                                 disabled={!isAuthReady || !userId} 
-                                // ✅ PERUBAHAN 6: Latar belakang dan hover tombol (sudah benar)
-                                className="w-full bg-[#414C3D] hover:bg-[#5C6758] text-white font-medium py-2 px-4 rounded-lg transition duration-300 disabled:bg-gray-400 disabled:cursor-not-allowed shadow-md hover:shadow-lg text-sm md:text-base"
+                                // ✅ PERUBAHAN: Warna latar belakang tombol diubah menjadi #561C24 dan hover disesuaikan
+                                className="w-full bg-[#561C24] hover:bg-[#6D2932] text-white font-medium py-2 px-4 rounded-lg transition duration-300 disabled:bg-gray-400 disabled:cursor-not-allowed shadow-md hover:shadow-lg text-sm md:text-base"
                             >
                                 {isAuthReady && userId ? "Kirim Ucapan dan Doa" : "Connecting..."}
                             </button>
@@ -397,12 +397,12 @@ const RSVPSection: FC = () => {
                                     {/* Menggunakan messagesToDisplay (hanya 5 atau lebih) */}
                                     {messagesToDisplay.map((msg: RsvpData) => ( 
                                         <li key={msg.id} 
-                                            // ✅ PERUBAHAN 7: Border Top pada Ucapan (sudah benar)
-                                            className="bg-white p-5 rounded-xl shadow-xl border-t-8 border-[#414C3D]/80">
+                                            // ❌ PERUBAHAN: Border Top pada Ucapan diubah menjadi border-[#561C24]/80
+                                            className="bg-white p-5 rounded-xl shadow-xl border-t-8 border-[#561C24]/80">
                                             <div className='flex justify-between items-start mb-2'>
                                                 <p 
-                                                    // ✅ PERUBAHAN 8: Warna teks nama (sudah benar)
-                                                    className="font-bold text-xl text-[#414C3D] font-markazi">
+                                                    // ❌ PERUBAHAN: Warna teks nama diubah menjadi text-[#561C24]
+                                                    className="font-bold text-xl text-[#561C24] font-markazi">
                                                     {msg.name} 
                                                 </p>
                                                 <span className={`ml-4 text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider ${msg.attendance === 'yes' ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}`}>
@@ -444,8 +444,8 @@ const RSVPSection: FC = () => {
                                     {isExpanded && (
                                         <button
                                             onClick={handleViewLess}
-                                            // ✅ PERUBAHAN 9: Warna tombol View Less (sudah benar)
-                                            className="bg-gray-200 text-[#414C3D] hover:bg-gray-300 font-medium py-1.5 px-3 rounded-lg transition duration-300 shadow-md text-sm"
+                                            // ❌ PERUBAHAN: Warna tombol View Less diubah menjadi text-[#561C24]
+                                            className="bg-gray-200 text-[#561C24] hover:bg-gray-300 font-medium py-1.5 px-3 rounded-lg transition duration-300 shadow-md text-sm"
                                         >
                                             Lihat Lebih Sedikit ({INITIAL_LIMIT})
                                         </button>
@@ -455,8 +455,8 @@ const RSVPSection: FC = () => {
                                     {hasMoreMessages && (
                                         <button
                                             onClick={handleLoadMore}
-                                            // ✅ PERUBAHAN 9: Warna tombol Load More (sudah benar)
-                                            className="bg-white text-[#414C3D] hover:bg-gray-100 font-medium py-1.5 px-3 rounded-lg transition duration-300 shadow-md text-sm"
+                                            // ❌ PERUBAHAN: Warna tombol Load More diubah menjadi text-[#561C24]
+                                            className="bg-white text-[#561C24] hover:bg-gray-100 font-medium py-1.5 px-3 rounded-lg transition duration-300 shadow-md text-sm"
                                         >
                                             Lihat {Math.min(LOAD_MORE_STEP, messages.length - displayLimit)} Ucapan Lainnya
                                         </button>

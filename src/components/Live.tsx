@@ -7,12 +7,17 @@ const Live: React.FC = () => {
     // URL embed untuk ditampilkan di iframe
     const youtubeEmbedUrl = `https://www.youtube.com/embed/${YOUTUBE_VIDEO_ID}?autoplay=1&mute=1&rel=0`;
 
+    // Warna gelap dari palet: #561C24 (Digunakan untuk teks deskripsi)
+    const darkTextColor = '#561C24'; 
+    // Warna putih: #FFFFFF (Digunakan untuk blok nama dan tanggal)
+    const whiteTextColor = '#FFFFFF';
+
     return (
         <section 
             className="py-16 md:py-20"
             style={{
-                // ✅ PERUBAHAN 1: Gradasi dari atas ke bawah (to bottom): Putih (atas) ke #727E6A (bawah)
-                backgroundImage: 'linear-gradient(to bottom, #ffffff, #727E6A)',
+                // Gradasi dari atas ke bawah (to bottom): #E8D8C4 (atas) ke #6D2932 (bawah)
+                backgroundImage: 'linear-gradient(to bottom, #E8D8C4, #6D2932)',
             }}
         >
             <div className="container mx-auto px-4 max-w-4xl"> 
@@ -27,14 +32,12 @@ const Live: React.FC = () => {
                     </div>
                     
                     {/* Description */}
-                    {/* ✅ PERUBAHAN 2: Teks Deskripsi diubah menjadi text-[#414C3D] */}
-                    <p className="text-base text-[#414C3D] leading-relaxed mb-8" style={{ fontFamily: "Markazi Text, serif" }}>
+                    <p className="text-base leading-relaxed mb-8" style={{ fontFamily: "Markazi Text, serif", color: darkTextColor }}>
                         Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/I berkenan hadir untuk memberikan doa restu kepada kedua mempelai
                     </p>
                     
                     {/* Live stream embed - TETAP ADA */}
                     <div className="mb-8">
-                        {/* Tambahkan `mx-auto` pada div luar untuk memastikan centering dalam max-w-4xl */}
                         <div className="aspect-w-9 aspect-h-16 bg-gray-200 rounded-xl overflow-hidden max-w-md mx-auto">
                             <iframe 
                                 className="w-full h-full" 
@@ -47,10 +50,9 @@ const Live: React.FC = () => {
                         </div>
                     </div>
                     
-                    {/* === BLOK JUDUL NAMA PASANGAN (Menggantikan Title "LIVE Streaming") === */}
-                    {/* ✅ PERUBAHAN 3: Container teks diubah menjadi text-[#414C3D] */}
-                    <div className="text-[#414C3D]"> 
-                        {/* 1. Jarak di bawah "The Wedding Of" dijadikan renggang (mb-3) */}
+                    {/* === BLOK JUDUL NAMA PASANGAN (Diubah menjadi warna PUTIH) === */}
+                    <div style={{ color: whiteTextColor }}> 
+                        {/* 1. The Wedding Of */}
                         <div className="mb-3"> 
                             <p 
                                 className="text-xs md:text-sm tracking-widest font-bold" 
@@ -60,14 +62,14 @@ const Live: React.FC = () => {
                             </p>
                         </div>
 
-                        {/* 2. Jarak di bawah "Alya & Rian" dijadikan renggang (mb-3) */}
+                        {/* 2. Yudhistira & Pacar */}
                         <h1 
                             className="text-3xl md:text-5xl font-normal tracking-tight mb-3" 
                             style={{ fontFamily: "Whisper, cursive" }} 
                         >
                             Yudhistira &amp; Pacar
                         </h1>
-                        {/* 3. Jarak di bawah "02.02.2026" dihilangkan (mb-0) agar rapat dengan batas section bawah */}
+                        {/* 3. 02.02.2026 */}
                         <p className="text-sm font-bold font-Alan-Sans mb-0">02.02.2026</p>
                     </div>
                     {/* ============================================= */}

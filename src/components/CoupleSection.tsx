@@ -95,7 +95,7 @@ const CoupleSection: React.FC = () => {
                     backgroundRepeat: 'no-repeat'
                 }}
             />
-            <div className="absolute inset-0 bg-gradient-to-b from-[#727E6A]/70 to-[#414C3D]/95" />
+            <div className="absolute inset-0 bg-gradient-to-b from-[#C7B7A3]/70 to-[#561C24]/95" />
             
             {/* Konten Teks & Tanggal (Atas) */}
             <div className="relative z-10 pt-32 pb-20 sm:pt-24 sm:pb-24 md:pt-32 md:pb-32"> 
